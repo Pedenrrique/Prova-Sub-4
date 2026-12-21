@@ -1,0 +1,39 @@
+import { useEffect, useState } from 'react'
+import { expenses } from '../composition/expenseDependencies'
+
+export function useExpenses() {
+  const [rows, setRows] = useState([])
+  const [notice, setNotice] = useState({})
+  const [errors, setErrors] = useState({})
+
+  function run(action, message) {
+    setErrors({})
+    try {
+      setRows(action())
+      setNotice({message})
+      return true
+    } catch (error) {
+      setErrors(error.fields || {})
+      setNotice({message: error.message, error: true})
+      return false
+    }
+  }
+
+  useEffect(() => {
+    function refresh() { run(expenses.listExpenses) }
+    refresh()
+    window.addEventListener('storage', refresh)
+    return () => window.removeEventListener('storage', refresh)
+  }, [])
+
+  return {
+    rows, errors, notice,
+    reset() { setErrors({}); setNotice({}) },
+    save(id, values) {
+      return id
+        ? run(() => expenses.updateExpense(id, values), 'Despesa atualizada.')
+        : run(() => expenses.createExpense(values), 'Despesa cadastrada.')
+    },
+    remove(id) { return run(() => expenses.deleteExpense(id), 'Despesa excluída.') }
+  }
+}

@@ -1,0 +1,92 @@
+'use client'
+
+import { useRef, useState } from 'react'
+import { ShieldCheck, HardDrive, Plus, Pencil, Trash2, ReceiptText, Wallet, Utensils, Car, Bed, Package, Tag, Check } from 'lucide-react'
+import { categories } from '../domain/Expense'
+import { Alert, Button, Card, Input } from '../design-system/components'
+import { useExpenses } from './useExpenses'
+import s from './page.module.css'
+
+const icons = { Alimentação: Utensils, Transporte: Car, Hospedagem: Bed, Material: Package, Outros: Tag }
+const currency = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'})
+const money = cents => currency.format(cents / 100)
+
+export default function ExpensesPage() {
+  const { rows, errors, notice, save, remove, reset } = useExpenses()
+  const [editing, setEditing] = useState(null)
+  const form = useRef(null)
+  const total = rows.reduce((sum, row) => sum + row.cents, 0)
+
+  function edit(row) {
+    reset()
+    setEditing(row)
+    requestAnimationFrame(() => form.current.elements.description.focus())
+  }
+
+  function submit(event) {
+    event.preventDefault()
+    const values = Object.fromEntries(new FormData(form.current))
+    if (save(editing?.id, values)) {
+      form.current.reset()
+      setEditing(null)
+    } else {
+      requestAnimationFrame(() => form.current.querySelector('[aria-invalid=true]')?.focus())
+    }
+  }
+
+  function discard(row) {
+    if (window.confirm('Excluir a despesa “' + row.description + '”?') && remove(row.id) && editing?.id === row.id)
+      setEditing(null)
+  }
+
+  return <>
+    <header className={s.header}><div>
+      <strong><ShieldCheck size={30}/>SafeExpenses</strong>
+      <span><HardDrive size={16}/> Dados locais</span>
+    </div></header>
+    <main className={s.main}>
+      <h1>Minhas despesas</h1>
+      <div className={s.summary}>
+        <div><span><Wallet size={19}/> Total em despesas</span><strong>{money(total)}</strong></div>
+        <div><span><ReceiptText size={19}/> Registros</span><strong>{rows.length}</strong></div>
+      </div>
+      <Alert error={notice.error}>{notice.message}</Alert>
+      <div className={s.grid}>
+        <Card>
+          <h2>{editing ? 'Editar despesa' : 'Nova despesa'}</h2>
+          <form key={editing?.id || 'new'} ref={form} onSubmit={submit} noValidate>
+            <Input label="Descrição" name="description" placeholder="Ex.: Almoço com a equipe"
+              maxLength={100} defaultValue={editing?.description} error={errors.description}/>
+            <Input label="Valor (R$)" name="amount" inputMode="decimal" placeholder="0,00"
+              defaultValue={editing ? (editing.cents / 100).toFixed(2).replace('.', ',') : ''} error={errors.amount}/>
+            <Input label="Categoria" name="category" defaultValue={editing?.category || ''} error={errors.category}>
+              <option value="">Selecione a categoria</option>
+              {categories.map(c => <option key={c}>{c}</option>)}
+            </Input>
+            <Button type="submit">{editing ? <Check size={18}/> : <Plus size={18}/>}
+              {editing ? 'Salvar alterações' : 'Adicionar despesa'}</Button>
+            {editing && <Button variant="ghost" onClick={() => edit(null)}>Cancelar</Button>}
+          </form>
+        </Card>
+        <Card>
+          <h2>Histórico de despesas</h2>
+          {!rows.length ? <div className={s.empty}>
+            <div><ReceiptText size={38}/></div>
+            <strong>Nenhuma despesa cadastrada</strong>
+            <p>Adicione uma despesa pelo formulário para vê-la aqui.</p>
+          </div> : <ul className={s.list}>{rows.map(row => {
+            const Icon = icons[row.category]
+            return <li key={row.id}>
+              <span className={s.icon}><Icon size={20}/></span>
+              <div><strong>{row.description}</strong><small>{row.category}</small></div>
+              <b>{money(row.cents)}</b>
+              <Button variant="ghost" aria-label={'Editar ' + row.description} onClick={() => edit(row)}><Pencil size={17}/></Button>
+              <Button variant="danger" aria-label={'Excluir ' + row.description} onClick={() => discard(row)}><Trash2 size={17}/></Button>
+            </li>
+          })}</ul>}
+        </Card>
+      </div>
+      <p className={s.note}>Dados salvos apenas neste navegador. Evite incluir informações sensíveis.</p>
+    </main>
+  </>
+}

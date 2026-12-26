@@ -1,0 +1,83 @@
+.main {
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:32px 5%;
+}
+.main .panel {
+  display:grid;
+  grid-template-columns:46% 54%;
+  width:min(100%,960px);
+  padding:0;
+  overflow:hidden;
+  box-shadow:0 20px 60px #12383112;
+}
+.brand {
+  padding:clamp(32px,4vw,52px);
+  color:white;
+  background:linear-gradient(150deg,#0a3739 12%,#006958);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.brand::before {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  bottom:-260px;
+  right:-260px;
+  width:740px;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 14px,#85fdd222 15px 16px);
+}
+.brand strong,.demo label {display:flex;align-items:center;gap:8px}
+.brand strong {font-size:24px;letter-spacing:-1px}
+.brand p {
+  font-size:clamp(32px,3.7vw,44px);
+  line-height:1.15;
+  font-weight:700;
+  letter-spacing:-.045em;
+  margin:60px 0 24px;
+}
+.brand span,.brand strong svg {color:#91eed0}
+.brand>svg {display:block;width:100%;margin:auto 0}
+.content {padding:clamp(28px,3vw,40px) clamp(32px,5vw,60px);align-self:center;min-width:0}
+.content>p {color:var(--muted);margin:4px 0 26px}
+.content [role=alert] {font-size:var(--small)}
+.content button:disabled {cursor:wait;opacity:.7}
+.switchPage {text-align:center;color:var(--muted);font-size:var(--small);margin-top:var(--gap)}
+.switchPage a {font-weight:600;color:var(--accent);text-underline-offset:3px}
+.demo {
+  margin-top:18px;
+  background:var(--mint);
+  border-radius:12px;
+  padding:6px var(--gap) 14px;
+  font-size:var(--small);
+  overflow-wrap:anywhere;
+}
+.demo>div {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.demo label {min-height:40px;font-weight:600}
+.demo select {
+  width:100%;
+  min-height:38px;
+  background:var(--surface);
+  border:1px solid #96b7ae;
+  border-radius:8px;
+  padding:0 8px;
+  margin:2px 0 6px;
+}
+.demo button {text-decoration:underline;text-underline-offset:3px;color:var(--accent);padding-inline:0}
+.demo button:hover {color:var(--ink)}
+.demo p {color:#345950}
+@media(max-width:800px) {
+  .main {padding:16px}
+  .main .panel {width:min(100%,460px);grid-template-columns:minmax(0,1fr)}
+  .brand {padding:22px var(--pad)}
+  .brand p,.brand>svg {display:none}
+  .brand strong {font-size:22px}
+  .content {padding:var(--pad)}
+  .content>p {margin-bottom:18px}
+}

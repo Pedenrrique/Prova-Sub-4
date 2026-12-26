@@ -1,11 +1,6 @@
-export const categories = ['Alimentação', 'Transporte', 'Hospedagem', 'Material', 'Outros']
+import { ValidationError } from './ValidationError'
 
-export class ValidationError extends Error {
-  constructor(fields) {
-    super('Revise os campos indicados.')
-    this.fields = fields
-  }
-}
+export const categories = ['Alimentação', 'Transporte', 'Hospedagem', 'Material', 'Outros']
 
 export function parseAmount(value) {
   const match = typeof value === 'string' && /^(\d{1,7})(?:[,.](\d{1,2}))?$/.exec(value.trim())

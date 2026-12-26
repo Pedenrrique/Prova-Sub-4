@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
-import { expenses } from '../composition/expenseDependencies'
+import { useEffect, useMemo, useState } from 'react'
+import { expensesFor } from '../composition/expenseDependencies'
 
-export function useExpenses() {
+export function useExpenses(accountId) {
+  const expenses = useMemo(() => expensesFor(accountId), [accountId])
   const [rows, setRows] = useState([])
   const [notice, setNotice] = useState({})
   const [errors, setErrors] = useState({})
@@ -24,7 +25,7 @@ export function useExpenses() {
     refresh()
     window.addEventListener('storage', refresh)
     return () => window.removeEventListener('storage', refresh)
-  }, [])
+  }, [expenses])
 
   return {
     rows, errors, notice,

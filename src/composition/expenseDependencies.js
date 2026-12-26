@@ -1,4 +1,7 @@
 import { localStorageRepository } from '../infrastructure/localStorageRepository'
 import { createUseCases } from '../application/useCases'
 
-export const expenses = createUseCases(localStorageRepository(() => window.localStorage), () => crypto.randomUUID())
+export function expensesFor(accountId) {
+  const repository = localStorageRepository(() => window.localStorage, accountId)
+  return createUseCases(repository, () => crypto.randomUUID())
+}

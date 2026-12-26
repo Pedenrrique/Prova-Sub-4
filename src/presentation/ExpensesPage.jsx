@@ -1,10 +1,12 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { ShieldCheck, HardDrive, Plus, Pencil, Trash2, ReceiptText, Wallet, Utensils, Car, Bed, Package, Tag, Check } from 'lucide-react'
+import { ShieldCheck, LogOut, Plus, Pencil, Trash2, ReceiptText, Wallet, Utensils, Car, Bed, Package, Tag, Check } from 'lucide-react'
 import { categories } from '../domain/Expense'
 import { Alert, Button, Card, Input } from '../design-system/components'
+import AccountName from './AccountName'
 import { useExpenses } from './useExpenses'
+import { useSession } from './useSession'
 import s from './page.module.css'
 
 const icons = { Alimentação: Utensils, Transporte: Car, Hospedagem: Bed, Material: Package, Outros: Tag }
@@ -12,7 +14,22 @@ const currency = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL
 const money = cents => currency.format(cents / 100)
 
 export default function ExpensesPage() {
-  const { rows, errors, notice, save, remove, reset } = useExpenses()
+  const { ready, account, addName, error, logout } = useSession({ requiresLogin: true })
+  if (!ready || !account) return <main role="status" className={s.main}>Carregando…</main>
+  return <>
+    <header className={s.header}><div>
+      <strong><ShieldCheck size={30}/>SafeExpenses</strong>
+      <div className={s.user}>
+        <AccountName name={account.name} onSave={addName} />
+        <Button variant="ghost" onClick={logout}><LogOut size={17}/> Sair</Button>
+      </div>
+    </div></header>
+    <Expenses key={account.id} accountId={account.id} sessionError={error} />
+  </>
+}
+
+function Expenses({ accountId, sessionError }) {
+  const { rows, errors, notice, save, remove, reset } = useExpenses(accountId)
   const [editing, setEditing] = useState(null)
   const form = useRef(null)
   const total = rows.reduce((sum, row) => sum + row.cents, 0)
@@ -39,13 +56,10 @@ export default function ExpensesPage() {
       setEditing(null)
   }
 
-  return <>
-    <header className={s.header}><div>
-      <strong><ShieldCheck size={30}/>SafeExpenses</strong>
-      <span><HardDrive size={16}/> Dados locais</span>
-    </div></header>
+  return (
     <main className={s.main}>
       <h1>Minhas despesas</h1>
+      {sessionError && <Alert error>{sessionError.message}</Alert>}
       <div className={s.summary}>
         <div><span><Wallet size={19}/> Total em despesas</span><strong>{money(total)}</strong></div>
         <div><span><ReceiptText size={19}/> Registros</span><strong>{rows.length}</strong></div>
@@ -88,5 +102,5 @@ export default function ExpensesPage() {
       </div>
       <p className={s.note}>Dados salvos apenas neste navegador. Evite incluir informações sensíveis.</p>
     </main>
-  </>
+  )
 }

@@ -1,7 +1,7 @@
 import { it, expect, vi } from 'vitest'
 import { createUseCases } from '../src/application/useCases'
 import { localStorageRepository } from '../src/infrastructure/localStorageRepository'
-import { ValidationError } from '../src/domain/Expense'
+import { ValidationError } from '../src/domain/ValidationError'
 
 const input = { description:'  Café   da manhã ', category:'Alimentação', amount:'12,05' }
 
@@ -32,7 +32,7 @@ it('recarrega apenas os campos previstos', () => {
   const storage = new Map()
   const repo = () => localStorageRepository(() => ({
     getItem: key => storage.get(key), setItem: (key,value) => storage.set(key,value)
-  }))
+  }), '1')
   createUseCases(repo(), () => 'abc').createExpense({...input, extra:'x'})
   expect(repo().list()[0].cents).toBe(1205)
   expect([...storage.values()][0]).not.toContain('extra')
@@ -40,7 +40,7 @@ it('recarrega apenas os campos previstos', () => {
 
 it.each(['{','[{}]','null'])('preserva dados inválidos %s', raw => {
   const setItem = vi.fn()
-  const repo = localStorageRepository(() => ({getItem: () => raw, setItem}))
+  const repo = localStorageRepository(() => ({getItem: () => raw, setItem}), '1')
   expect(() => createUseCases(repo, () => 'abc').createExpense(input)).toThrow(/ler/)
   expect(setItem).not.toHaveBeenCalled()
 })

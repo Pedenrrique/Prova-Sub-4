@@ -1,7 +1,9 @@
 import { Expense } from '../domain/Expense'
 
-const key = 'safeexpenses.v1'
-export function localStorageRepository(getStorage) {
+export function localStorageRepository(getStorage, accountId) {
+  if (!accountId) throw new Error('Selecione uma conta para acessar as despesas.')
+  // A primeira conta de teste continua usando a lista anterior ao cadastro.
+  const key = accountId === '1' ? 'safeexpenses.v1' : 'safeexpenses.v1.' + accountId
   return {
     list() {
       try {

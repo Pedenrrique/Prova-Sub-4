@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, Eye, EyeOff, KeyRound, LockKeyhole, Mail, ShieldCheck, UserRound } from 'lucide-react'
 import { testAccounts } from '../composition/sessionDependencies'
 import { Alert, Button, Card, Input } from '../design-system/components'
+import { Hint } from '../design-system/Hint'
 import { useSession } from './useSession'
 import WalletIllustration from './WalletIllustration'
 import s from './login.module.css'
@@ -56,38 +57,51 @@ export default function LoginPage({ registering = false }) {
             : 'Acesse seu painel ou use uma conta de teste.'}</p>
           <form ref={form} onSubmit={submit} method="post" noValidate>
             {registering && <Input label="Nome" name="name" autoComplete="nickname" maxLength={60}
+              hint="Este nome ou apelido aparecerá no cabeçalho do painel."
               icon={<UserRound size={18}/>} placeholder="Como quer ser chamado?" error={error?.fields?.name}/>}
             <Input label="E-mail" name="email" type="email" autoComplete="username"
+              hint={registering ? 'Escolha o e-mail que você usará para entrar.' : 'Digite o e-mail cadastrado neste navegador ou use uma conta de teste.'}
               icon={<Mail size={18}/>} placeholder="nome@gmail.com" error={error?.fields?.email}/>
             <Input label="Senha" name="password" type={visible ? 'text' : 'password'}
+              hint={registering ? 'Crie uma senha fictícia de 8 a 128 caracteres.' : 'Digite a senha da sua conta no SafeExpenses.'}
               autoComplete={registering ? 'new-password' : 'current-password'}
               placeholder={registering ? 'De 8 a 128 caracteres' : 'Digite sua senha'} icon={<LockKeyhole size={18}/>}
               error={error?.fields?.password}
               action={
                 <Button variant="ghost" aria-label={visible ? 'Ocultar senha' : 'Mostrar senha'}
+                  hint={visible ? 'Oculta os caracteres da senha.' : 'Mostra os caracteres da senha para você conferir.'}
                   onClick={() => setVisible(!visible)}>
                   {visible ? <EyeOff size={19}/> : <Eye size={19}/>}
                 </Button>
               }/>
             {registering && <Input label="Confirmar senha" name="confirmation" type={visible ? 'text' : 'password'}
+              hint="Digite a mesma senha novamente para confirmá-la."
               autoComplete="new-password" placeholder="Repita a senha" icon={<LockKeyhole size={18}/>}
               error={error?.fields?.confirmation}/>}
             <Alert error>{error?.message}</Alert>
-            <Button type="submit" disabled={pending}>{pending ? 'Aguarde…' : title} <ArrowRight size={18}/></Button>
+            <Button type="submit" disabled={pending}
+              hint={registering ? 'Cria sua conta neste navegador e abre o painel.' : 'Ao clicar, você entrará no SafeExpenses.'}>
+              {pending ? 'Aguarde…' : title} <ArrowRight size={18}/>
+            </Button>
           </form>
           <div className={s.switchPage}>
             {registering ? 'Já tem uma conta? ' : 'Ainda não tem uma conta? '}
-            <Link href={registering ? '/login' : '/cadastro'}>{registering ? 'Entrar' : 'Cadastre-se'}</Link>
+            <Hint as={Link} href={registering ? '/login' : '/cadastro'}
+              hint={registering ? 'Volta à tela de login.' : 'Abre o formulário para criar uma conta.'}>
+              {registering ? 'Entrar' : 'Cadastre-se'}
+            </Hint>
           </div>
           {!registering && <div className={s.demo}>
             <div>
               <label htmlFor="testAccount"><KeyRound size={16} aria-hidden="true"/> Conta de teste</label>
-              <Button variant="ghost" disabled={pending} onClick={fillTestAccount}>Preencher</Button>
+              <Button variant="ghost" disabled={pending} onClick={fillTestAccount}
+                hint="Preenche o e-mail e a senha da conta de teste selecionada.">Preencher</Button>
             </div>
-            <select id="testAccount" value={testAccount.id} disabled={pending}
+            <Hint as="select" id="testAccount" value={testAccount.id} disabled={pending}
+              hint="Escolha uma conta de teste e depois use Preencher."
               onChange={event => setTestAccount(testAccounts.find(item => item.id === event.target.value))}>
               {testAccounts.map(item => <option key={item.id} value={item.id}>{item.email}</option>)}
-            </select>
+            </Hint>
             <p>Senha <b>{testAccount.password}</b></p>
           </div>}
         </div>

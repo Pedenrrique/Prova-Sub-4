@@ -1,7 +1,8 @@
 import styles from './components.module.css'
+import { Hint } from './Hint'
 
 export function Button({ variant = 'primary', type = 'button', ...props }) {
-  return <button type={type} className={styles[variant]} {...props} />
+  return <Hint as="button" type={type} className={styles[variant]} {...props} />
 }
 
 export function Card({children, className = ''}) {
@@ -18,8 +19,8 @@ export function Input({label, name, error, icon, action, children, ...props}) {
     <label htmlFor={name}>{label}</label>
     <div className={styles.control}>
       {icon && <span aria-hidden="true" className={styles.icon}>{icon}</span>}
-      <Control id={name} name={name} required aria-invalid={!!error}
-        aria-describedby={error ? name + '-error' : undefined} {...props}>{children}</Control>
+      <Hint as={Control} id={name} name={name} required aria-invalid={!!error}
+        aria-describedby={error ? name + '-error' : undefined} {...props}>{children}</Hint>
       {action && <span className={styles.action}>{action}</span>}
     </div>
     <ValidationMessage name={name} error={error}/>

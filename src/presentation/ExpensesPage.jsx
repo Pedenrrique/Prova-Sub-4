@@ -21,7 +21,9 @@ export default function ExpensesPage() {
       <strong><ShieldCheck size={30}/>SafeExpenses</strong>
       <div className={s.user}>
         <AccountName name={account.name} onSave={addName} />
-        <Button variant="ghost" onClick={logout}><LogOut size={17}/> Sair</Button>
+        <Button variant="ghost" onClick={logout} hint="Encerra a sessão nesta aba e mantém as despesas salvas.">
+          <LogOut size={17}/> Sair
+        </Button>
       </div>
     </div></header>
     <Expenses key={account.id} accountId={account.id} sessionError={error} />
@@ -70,16 +72,21 @@ function Expenses({ accountId, sessionError }) {
           <h2>{editing ? 'Editar despesa' : 'Nova despesa'}</h2>
           <form key={editing?.id || 'new'} ref={form} onSubmit={submit} noValidate>
             <Input label="Descrição" name="description" placeholder="Ex.: Almoço com a equipe"
+              hint="Descreva o gasto em até 100 caracteres."
               maxLength={100} defaultValue={editing?.description} error={errors.description}/>
             <Input label="Valor (R$)" name="amount" inputMode="decimal" placeholder="0,00"
+              hint="Digite o valor em reais sem separador de milhar, como 1250,90."
               defaultValue={editing ? (editing.cents / 100).toFixed(2).replace('.', ',') : ''} error={errors.amount}/>
-            <Input label="Categoria" name="category" defaultValue={editing?.category || ''} error={errors.category}>
+            <Input label="Categoria" name="category" defaultValue={editing?.category || ''} error={errors.category}
+              hint="Selecione a categoria que melhor descreve o gasto.">
               <option value="">Selecione a categoria</option>
               {categories.map(c => <option key={c}>{c}</option>)}
             </Input>
-            <Button type="submit">{editing ? <Check size={18}/> : <Plus size={18}/>}
+            <Button type="submit" hint={editing ? 'Atualiza a despesa no histórico e recalcula o total.' : 'Adiciona a despesa ao histórico e atualiza o total.'}>
+              {editing ? <Check size={18}/> : <Plus size={18}/>}
               {editing ? 'Salvar alterações' : 'Adicionar despesa'}</Button>
-            {editing && <Button variant="ghost" onClick={() => edit(null)}>Cancelar</Button>}
+            {editing && <Button variant="ghost" onClick={() => edit(null)}
+              hint="Descarta as alterações e volta ao cadastro de despesas.">Cancelar</Button>}
           </form>
         </Card>
         <Card>
@@ -94,8 +101,10 @@ function Expenses({ accountId, sessionError }) {
               <span className={s.icon}><Icon size={20}/></span>
               <div><strong>{row.description}</strong><small>{row.category}</small></div>
               <b>{money(row.cents)}</b>
-              <Button variant="ghost" aria-label={'Editar ' + row.description} onClick={() => edit(row)}><Pencil size={17}/></Button>
-              <Button variant="danger" aria-label={'Excluir ' + row.description} onClick={() => discard(row)}><Trash2 size={17}/></Button>
+              <Button variant="ghost" aria-label={'Editar ' + row.description} onClick={() => edit(row)}
+                hint="Abre esta despesa no formulário para edição."><Pencil size={17}/></Button>
+              <Button variant="danger" aria-label={'Excluir ' + row.description} onClick={() => discard(row)}
+                hint="Pede sua confirmação antes de excluir esta despesa."><Trash2 size={17}/></Button>
             </li>
           })}</ul>}
         </Card>

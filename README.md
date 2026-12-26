@@ -54,6 +54,18 @@ Os tokens em `src/design-system/tokens.css` centralizam cores, tipografia, espa�
 | ValidationMessage | Recebe name e error. Input associa a mensagem com aria-describedby e sinaliza aria-invalid. |
 | Card | Agrupa formulário ou histórico em uma seção com título fornecido pelo consumidor. |
 | Alert | Anuncia sucesso com status e falhas com alert. |
+| Hint | Exibe a dica de um controle e associa o texto pelo atributo `aria-describedby`, preservando a mensagem de validação. |
+
+### Dicas de uso
+
+Passe o ponteiro sobre um controle, navegue com **Tab** ou mantenha o dedo pressionado para ler a dica. **Esc** fecha a dica sem tirar o foco do controle. Um toque curto continua executando a ação.
+
+Em `Button` e `Input`, use a propriedade `hint` para explicar a ação ou o preenchimento. Para links e seletores independentes, use `Hint` com a propriedade `as`. O componente `HintEvents` no layout controla a exibição das dicas, inclusive nas despesas adicionadas depois de abrir a página.
+
+```jsx
+<Button type="submit" hint="Ao clicar, você entrará no SafeExpenses.">Entrar</Button>
+<Hint as={Link} href="/cadastro" hint="Abre o formulário para criar uma conta.">Cadastre-se</Hint>
+```
 
 ## Validação e segurança
 

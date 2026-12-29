@@ -1,0 +1,28 @@
+.hint {
+  position:fixed;
+  z-index:1000;
+  pointer-events:none;
+  width:max-content;
+  max-width:min(280px,calc(100vw - 32px));
+  padding:9px 12px;
+  border-radius:8px;
+  background:var(--ink);
+  color:var(--surface);
+  box-shadow:0 4px 14px #102c3324;
+  font:var(--body);
+  font-size:var(--small);
+  line-height:1.4;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.hint::after {
+  content:'';
+  position:absolute;
+  left:clamp(14px,var(--arrow),100% - 14px);
+  width:10px;
+  height:10px;
+  background:inherit;
+  transform:translateX(-50%) rotate(45deg);
+}
+.hint[data-side=above]::after {bottom:-5px}
+.hint[data-side=below]::after {top:-5px}

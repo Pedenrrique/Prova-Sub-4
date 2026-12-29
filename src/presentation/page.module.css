@@ -6,7 +6,7 @@
 .header svg {color:var(--accent)}
 .user,.profile {display:flex;align-items:center;min-width:0;gap:var(--gap)}
 .user {font-size:var(--small)}
-.user>button:last-child {flex:none}
+.user>button:last-of-type {flex:none}
 .profile {gap:8px;font-weight:600}
 .profile svg {background:var(--mint);border-radius:50%;padding:7px;box-sizing:content-box}
 .profile bdi {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -50,5 +50,5 @@
 @media(max-width:400px){
   .header strong {font-size:16px;gap:4px}
   .header strong svg {width:24px}
-  .user>button:last-child svg {display:none}
+  .user>button:last-of-type svg {display:none}
 }

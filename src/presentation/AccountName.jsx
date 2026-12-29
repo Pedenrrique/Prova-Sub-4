@@ -27,15 +27,18 @@ export default function AccountName({ name, onSave }) {
   }
 
   return <>
-    <Button variant="ghost" onClick={() => dialog.current.showModal()}>Adicionar nome</Button>
+    <Button variant="ghost" onClick={() => dialog.current.showModal()}
+      hint="Abre uma janela para definir seu nome no painel.">Adicionar nome</Button>
     <dialog className={s.nameDialog} ref={dialog} aria-labelledby="name-title" onClose={() => setError(null)}>
       <h2 id="name-title">Adicionar nome</h2>
       <form onSubmit={submit} noValidate>
         <Input label="Nome" name="name" autoComplete="nickname" maxLength={60}
+          hint="Digite o nome ou apelido que aparecerá no cabeçalho."
           placeholder="Como quer ser chamado?" error={error?.fields?.name}/>
         {error && !error.fields && <Alert error>{error.message}</Alert>}
-        <Button type="submit">Salvar nome</Button>
-        <Button variant="ghost" onClick={() => dialog.current.close()}>Cancelar</Button>
+        <Button type="submit" hint="Salva seu nome nesta conta e o exibe no cabeçalho.">Salvar nome</Button>
+        <Button variant="ghost" onClick={() => dialog.current.close()}
+          hint="Fecha a janela sem salvar o nome.">Cancelar</Button>
       </form>
     </dialog>
   </>

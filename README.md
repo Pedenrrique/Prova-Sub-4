@@ -1,6 +1,6 @@
 # SafeExpenses
 
-Prova substitutiva da Fase 4 • Front-end
+Gestão de despesas com Clean Architecture e Design System
 
 Aplicação em Next.js e JavaScript para cadastrar, listar, editar e excluir despesas em reais. O login é uma simulação local. As despesas ficam no navegador e na origem em uso, sem sincronização entre dispositivos.
 
@@ -41,7 +41,7 @@ Use **Sair** para encerrar a sessão na aba. Para voltar à mesma lista, entre n
 
 Ao salvar, o formulário envia os campos ao hook. O caso de uso converte o valor em centavos e cria a entidade. Se os dados forem válidos, o repositório grava a lista e a tela recebe o resultado. Erros mantêm o formulário preenchido.
 
-O domínio e a aplicação funcionam sem React, Next.js ou navegador. O contrato síncrono com list e save permite substituir o localStorage por memória nos testes. Uma API remota exigiria adaptar o contrato e o fluxo para operações assíncronas. O armazenamento da lista inteira atende ao pequeno volume da prova. Edições simultâneas podem sobrescrever alterações.
+O domínio e a aplicação funcionam sem React, Next.js ou navegador. O contrato síncrono com list e save permite substituir o localStorage por memória nos testes. Uma API remota exigiria adaptar o contrato e o fluxo para operações assíncronas. Salvar a lista inteira a cada alteração simplifica a persistência para pequenos volumes de dados. Edições simultâneas podem sobrescrever alterações.
 
 ## Design System
 
@@ -75,11 +75,3 @@ Em `Button` e `Input`, use a propriedade `hint` para explicar a ação ou o pree
 - O sessionStorage guarda apenas o identificador da conta. A separação de listas é uma simulação local. Quem tem acesso ao navegador pode alterar a sessão e ler as despesas. Use apenas dados fictícios e nunca reutilize a senha do seu e-mail.
 - A chave `safeexpenses.v1` guarda as despesas da primeira conta de teste. As outras usam `safeexpenses.v1.<id>`. A leitura reconstrói entidades, rejeita IDs duplicados e interrompe a gravação se os dados estiverem inválidos.
 - Scripts da mesma origem podem acessar o localStorage. Limpar os dados do site remove os registros. Nunca envie segredos ao cliente.
-
-## Roteiro sugerido para o vídeo
-
-1. **0–2 min** — Apresente o problema e mostre as pastas.
-2. **2–5 min** — Siga o cadastro do formulário até o repositório. Mostre o contrato, a injeção de dependências e o teste em memória.
-3. **5–8 min** — Cadastre duas despesas, recarregue, edite uma e exclua a outra. Confira o total.
-4. **8–10 min** — Mostre tokens, componentes, navegação por teclado e mensagens de validação.
-5. **10–13 min** — Demonstre valor inválido e texto com sinais de HTML. Explique a leitura do storage e rode os testes. Encerre antes do limite de 15 minutos.

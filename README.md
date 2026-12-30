@@ -79,3 +79,12 @@ Em `Button` e `Input`, use a propriedade `hint` para explicar a ação ou o pree
 ## 👥 Time de Desenvolvimento
 
 - **Pedro Henrique** - RM367447
+
+- ## 7. Vídeo 🎥
+
+Gravei um vídeo para demonstrar todo o fluxo e as melhorias solicitadas.
+
+➡️ [Assista ao vídeo via YouTube](https://youtu.be/ivyu-pQGaOA).
+
+<br />
+

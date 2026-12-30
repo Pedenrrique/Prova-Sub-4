@@ -75,3 +75,7 @@ Em `Button` e `Input`, use a propriedade `hint` para explicar a ação ou o pree
 - O sessionStorage guarda apenas o identificador da conta. A separação de listas é uma simulação local. Quem tem acesso ao navegador pode alterar a sessão e ler as despesas. Use apenas dados fictícios e nunca reutilize a senha do seu e-mail.
 - A chave `safeexpenses.v1` guarda as despesas da primeira conta de teste. As outras usam `safeexpenses.v1.<id>`. A leitura reconstrói entidades, rejeita IDs duplicados e interrompe a gravação se os dados estiverem inválidos.
 - Scripts da mesma origem podem acessar o localStorage. Limpar os dados do site remove os registros. Nunca envie segredos ao cliente.
+
+## 👥 Time de Desenvolvimento
+
+- **Pedro Henrique** - RM367447

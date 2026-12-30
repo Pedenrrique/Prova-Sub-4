@@ -17,13 +17,25 @@ export function createUseCases(repository, newId) {
     return rows
   }
 
+  function previewUpdate(id, input, rows = existing(id)) {
+    const next = build(id, input)
+    const current = rows.find(row => row.id === id)
+    if (next.description === current.description && next.cents === current.cents && next.category === current.category) {
+      throw new Error('Nenhuma alteração detectada. Altere a descrição, o valor ou a categoria para salvar.')
+    }
+    return next
+  }
+
   return {
     listExpenses: () => repository.list(),
+    previewUpdate,
     createExpense(input) {
       return commit([build(newId(), input), ...repository.list()])
     },
     updateExpense(id, input) {
-      return commit(existing(id).map(row => row.id === id ? build(id, input) : row))
+      const rows = existing(id)
+      const next = previewUpdate(id, input, rows)
+      return commit(rows.map(row => row.id === id ? next : row))
     },
     deleteExpense(id) {
       return commit(existing(id).filter(row => row.id !== id))

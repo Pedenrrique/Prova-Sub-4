@@ -7,10 +7,10 @@ export function useExpenses(accountId) {
   const [notice, setNotice] = useState({})
   const [errors, setErrors] = useState({})
 
-  function run(action, message) {
+  function run(action, message, accept = setRows) {
     setErrors({})
     try {
-      setRows(action())
+      accept(action())
       setNotice({message})
       return true
     } catch (error) {
@@ -29,6 +29,9 @@ export function useExpenses(accountId) {
 
   return {
     rows, errors, notice,
+    previewUpdate(id, values, accept) {
+      return run(() => expenses.previewUpdate(id, values), undefined, accept)
+    },
     reset() { setErrors({}); setNotice({}) },
     save(id, values) {
       return id

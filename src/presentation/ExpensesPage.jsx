@@ -5,6 +5,7 @@ import { ShieldCheck, LogOut, Plus, Pencil, Trash2, ReceiptText, Wallet, Utensil
 import { categories } from '../domain/Expense'
 import { Alert, Button, Card, Input } from '../design-system/components'
 import AccountName from './AccountName'
+import { ConfirmDialog } from '../design-system/ConfirmDialog'
 import { useExpenses } from './useExpenses'
 import { useSession } from './useSession'
 import s from './page.module.css'
@@ -31,7 +32,8 @@ export default function ExpensesPage() {
 }
 
 function Expenses({ accountId, sessionError }) {
-  const { rows, errors, notice, save, remove, reset } = useExpenses(accountId)
+  const { rows, errors, notice, save, remove, reset, previewUpdate } = useExpenses(accountId)
+  const [pending, setPending] = useState(null)
   const [editing, setEditing] = useState(null)
   const form = useRef(null)
   const total = rows.reduce((sum, row) => sum + row.cents, 0)
@@ -45,7 +47,8 @@ function Expenses({ accountId, sessionError }) {
   function submit(event) {
     event.preventDefault()
     const values = Object.fromEntries(new FormData(form.current))
-    if (save(editing?.id, values)) {
+    if (editing && previewUpdate(editing.id, values, row => setPending({row, values}))) return
+    if (!editing && save(null, values)) {
       form.current.reset()
       setEditing(null)
     } else {
@@ -53,14 +56,25 @@ function Expenses({ accountId, sessionError }) {
     }
   }
 
-  function discard(row) {
-    if (window.confirm('Excluir a despesa “' + row.description + '”?') && remove(row.id) && editing?.id === row.id)
-      setEditing(null)
+  function confirmChange() {
+    const {row, values} = pending
+    setPending(null)
+    const success = values ? save(row.id, values) : remove(row.id)
+    if (success && editing?.id === row.id) setEditing(null)
   }
 
   return (
     <main className={s.main}>
       <h1>Minhas despesas</h1>
+      {pending && <ConfirmDialog
+        title={pending.values ? 'Salvar alterações?' : 'Excluir despesa?'}
+        action={pending.values ? 'Confirmar alterações' : 'Confirmar exclusão'}
+        danger={!pending.values}
+        onCancel={() => setPending(null)} onConfirm={confirmChange}>
+        <strong>{pending.row.description}</strong>
+        <p>{pending.row.category} · {money(pending.row.cents)}</p>
+        {!pending.values && <p>Esta ação não pode ser desfeita.</p>}
+      </ConfirmDialog>}
       {sessionError && <Alert error>{sessionError.message}</Alert>}
       <div className={s.summary}>
         <div><span><Wallet size={19}/> Total em despesas</span><strong>{money(total)}</strong></div>
@@ -82,7 +96,7 @@ function Expenses({ accountId, sessionError }) {
               <option value="">Selecione a categoria</option>
               {categories.map(c => <option key={c}>{c}</option>)}
             </Input>
-            <Button type="submit" hint={editing ? 'Atualiza a despesa no histórico e recalcula o total.' : 'Adiciona a despesa ao histórico e atualiza o total.'}>
+            <Button type="submit" hint={editing ? 'Revise e confirme as alterações antes de salvar.' : 'Adiciona a despesa ao histórico e atualiza o total.'}>
               {editing ? <Check size={18}/> : <Plus size={18}/>}
               {editing ? 'Salvar alterações' : 'Adicionar despesa'}</Button>
             {editing && <Button variant="ghost" onClick={() => edit(null)}
@@ -103,7 +117,7 @@ function Expenses({ accountId, sessionError }) {
               <b>{money(row.cents)}</b>
               <Button variant="ghost" aria-label={'Editar ' + row.description} onClick={() => edit(row)}
                 hint="Abre esta despesa no formulário para edição."><Pencil size={17}/></Button>
-              <Button variant="danger" aria-label={'Excluir ' + row.description} onClick={() => discard(row)}
+              <Button variant="danger" aria-label={'Excluir ' + row.description} onClick={() => setPending({row})}
                 hint="Pede sua confirmação antes de excluir esta despesa."><Trash2 size={17}/></Button>
             </li>
           })}</ul>}

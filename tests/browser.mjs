@@ -160,6 +160,13 @@ try {
   await checkHover(page, page.getByRole('button', {name:'Excluir Táxi'}), /confirmação/)
   assert.equal(await page.getByLabel('Valor').inputValue(), '45,90')
   const modal = page.getByRole('dialog')
+  for (const amount of ['45,90', '45.9']) {
+    await page.getByLabel('Valor').fill(amount)
+    await click('Salvar alterações')
+    await page.getByText(/Nenhuma alteração detectada/).waitFor()
+    assert.equal(await modal.count(), 0)
+    assert.equal(await page.getByLabel('Valor').inputValue(), amount)
+  }
   await page.getByLabel('Valor').fill('0')
   await click('Salvar alterações')
   await page.locator('[aria-invalid=true]').waitFor()

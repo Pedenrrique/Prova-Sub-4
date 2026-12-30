@@ -44,3 +44,11 @@ it.each(['{','[{}]','null'])('preserva dados inválidos %s', raw => {
   expect(() => createUseCases(repo, () => 'abc').createExpense(input)).toThrow(/ler/)
   expect(setItem).not.toHaveBeenCalled()
 })
+it('bloqueia edições equivalentes antes de confirmar ou gravar', () => {
+  const save = vi.fn()
+  const current = { id:'abc', description:'Café da manhã', cents:1205, category:input.category }
+  const app = createUseCases({ list: () => [current], save })
+  expect(() => app.previewUpdate('abc', input)).toThrow(/Nenhuma alteração/)
+  expect(() => app.updateExpense('abc', { ...input, description:'Café da manhã', amount:'12.05' })).toThrow(/Nenhuma alteração/)
+  expect(save).not.toHaveBeenCalled()
+})

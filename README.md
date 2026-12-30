@@ -47,13 +47,14 @@ O domínio e a aplicação funcionam sem React, Next.js ou navegador. O contrato
 
 Os tokens em `src/design-system/tokens.css` centralizam cores, tipografia, espaçamento e raios. CSS Modules limita os estilos ao componente. Os controles têm foco visível e usam elementos HTML nativos.
 
-| Componente em components.jsx | Uso |
+| Componente | Uso |
 | --- | --- |
-| Button | variant aceita primary, ghost ou danger. O tipo padrão é button. Ações com ícones recebem aria-label. |
+| Button | A propriedade `variant` aceita `primary`, `ghost`, `danger` e `destructive`. A lixeira usa `danger` e o botão de confirmação da exclusão usa `destructive`. O tipo padrão é `button`. Ações com ícones recebem `aria-label`. |
 | Input | label e name vinculam rótulo e campo. Com opções como filhos, renderiza select. Admite um ícone decorativo e uma ação, como revelar a senha. |
 | ValidationMessage | Recebe name e error. Input associa a mensagem com aria-describedby e sinaliza aria-invalid. |
 | Card | Agrupa formulário ou histórico em uma seção com título fornecido pelo consumidor. |
 | Alert | Anuncia sucesso com status e falhas com alert. |
+| ConfirmDialog | Exibe a descrição, a categoria e o valor da despesa antes de confirmar uma edição ou exclusão. Use **Tab** para navegar entre os botões e **Esc** para cancelar sem alterar o histórico. |
 | Hint | Exibe a dica de um controle e associa o texto pelo atributo `aria-describedby`, preservando a mensagem de validação. |
 
 ### Dicas de uso
@@ -80,11 +81,8 @@ Em `Button` e `Input`, use a propriedade `hint` para explicar a ação ou o pree
 
 - **Pedro Henrique** - RM367447
 
-- ## 7. Vídeo 🎥
+## 🎥 Vídeo demonstrativo
 
-Gravei um vídeo para demonstrar todo o fluxo e as melhorias solicitadas.
+O vídeo apresenta as funcionalidades do SafeExpenses, a organização das pastas e a comunicação entre as camadas. Também mostra os componentes do Design System e as práticas de desenvolvimento seguro.
 
-➡️ [Assista ao vídeo via YouTube](https://youtu.be/ivyu-pQGaOA).
-
-<br />
-
+➡️ [Assistir à demonstração no YouTube](https://youtu.be/ivyu-pQGaOA)

@@ -19,6 +19,7 @@ export function createUseCases(repository, newId) {
 
   return {
     listExpenses: () => repository.list(),
+    previewUpdate: (id, input) => build(id, input),
     createExpense(input) {
       return commit([build(newId(), input), ...repository.list()])
     },

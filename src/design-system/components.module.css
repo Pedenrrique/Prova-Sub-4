@@ -17,3 +17,10 @@
 .danger:hover {background:#ffebeb}
 .success {color:var(--accent)}
 .success:not(:empty),div.error:not(:empty) {margin-bottom:var(--gap);font-weight:600}
+.dialog {width:min(420px,92vw);border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);background:var(--surface);color:var(--ink);overflow-wrap:anywhere}
+.dialog::backdrop {background:#102d3699}
+.dialog h2 {margin-bottom:10px}
+.actions {display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:24px}
+.actions button {width:auto;margin:0;padding:10px 14px;min-height:46px;height:auto}
+.destructive {background:var(--danger);color:white}
+.destructive:hover {background:#861a2c}
